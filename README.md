@@ -2,15 +2,15 @@
 
 # 🏎️ Formula 1 World Championship — Data Visualization & Analytics
 
-### Exploratory Data Analysis, Multi-Tool Dashboarding & Visual Storytelling on 70 Years of F1 Data
+### Exploratory Data Analysis, Python Cleaning Pipeline & Power BI Dashboarding on 70 Years of F1 Data
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python)](https://python.org)
 [![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?style=flat-square&logo=powerbi)](https://powerbi.microsoft.com)
-[![Tableau](https://img.shields.io/badge/Tableau-Visual%20Analytics-E97627?style=flat-square&logo=tableau)](https://tableau.com)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=flat-square&logo=jupyter)](https://jupyter.org)
 [![Kaggle](https://img.shields.io/badge/Kaggle-Dataset-20BEFF?style=flat-square&logo=kaggle)](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-> 🏁 A full-stack data visualization study on the **Formula 1 World Championship (1950–2020)** — covering multi-dataset integration, EDA, data cleaning pipelines, and interactive dashboards built in Power BI and Tableau.
+> 🏁 A full-stack data visualization study on the **Formula 1 World Championship (1950–2020)** — covering multi-dataset integration, EDA, a Python cleaning pipeline, and an interactive 3-page Power BI dashboard.
 
 </div>
 
@@ -33,9 +33,9 @@
 
 Formula 1 is one of the most data-rich sports in the world — and its 70-year historical record offers a unique lens for multi-dimensional visual analytics. This project applies the **What-Why-How visualization framework** to surface meaningful patterns across driver careers, team rivalries, circuit geographies, and race telemetry.
 
-Rather than working with a single flat file, this project integrates **6 relational CSV datasets** from the Ergast API — requiring non-trivial data engineering before a single chart could be drawn. The pipeline handles custom null encoding (`\N`), lap-time string parsing, granularity mismatches (26K race records vs. 600K+ lap records), and cross-table joins — all documented and reproducible.
+Rather than working with a single flat file, this project integrates **6 relational CSV datasets** from the Ergast API — requiring non-trivial data engineering before a single chart could be drawn. The cleaning pipeline (Python / pandas) handles custom null encoding (`\N`), lap-time string parsing, granularity mismatches (26K race records vs. 600K+ lap records), and cross-table joins — all documented and reproducible in a single Jupyter notebook.
 
-Dashboards were built in both **Power BI** and **Tableau**, allowing direct comparison of tooling strengths across interactivity, layout control, DAX vs. calculated fields, and map integration.
+The cleaned data feeds directly into a **Power BI** report with a Star Schema model, DAX measures, and three thematic dashboard pages.
 
 ---
 
@@ -68,9 +68,9 @@ Dashboards were built in both **Power BI** and **Tableau**, allowing direct comp
 **After joining:** 15+ meaningful attributes across numeric, categorical, temporal, and geospatial dimensions.
 
 **Data challenges addressed:**
-- `\N` as null sentinel (non-standard; required custom parsing)
+- `\N` used as null sentinel (non-standard) — required custom parsing
 - Lap times stored as `"1:24.102"` strings → converted to float seconds
-- Granularity mismatch between `lap_times` (per-lap) and `results` (per-race) → aggregated via mean/std
+- Granularity mismatch between `lap_times` (per-lap) and `results` (per-race) → aggregated to mean/std per race
 
 ---
 
@@ -80,18 +80,17 @@ Dashboards were built in both **Power BI** and **Tableau**, allowing direct comp
 
 - `Stage 1` — Data acquisition & schema mapping across 6 CSVs (Ergast relational model)
 - `Stage 2` — EDA: distribution analysis, null profiling, outlier detection per table
-- `Stage 3` — Cleaning pipeline: null handling, type coercion, derived feature engineering (`Avg_Lap_Time_Sec`, `Consistency_StdDev`)
-- `Stage 4` — Data reduction: lap_times aggregated to race-level to resolve granularity mismatch
-- `Stage 5` — Power BI dashboard: Star Schema model, DAX measures, 3-page interactive report
-- `Stage 6` — Tableau dashboard: Prep Builder cleaning flow, calculated fields, geographic maps
+- `Stage 3` — Python cleaning pipeline: null handling, type coercion, derived feature engineering (`Avg_Lap_Time_Sec`, `Consistency_StdDev`)
+- `Stage 4` — Data reduction: `lap_times` aggregated to race-level to resolve granularity mismatch
+- `Stage 5` — Power BI: Star Schema modeling, DAX measures, 3-page interactive report
 
 **🔍 What-Why-How Framework applied to every visualization:**
-- *What* — data type and encoding (marks, channels)
+- *What* — data type and mark/channel encoding
 - *Why* — analytical task (compare, summarize, discover, present)
 - *How* — idiom choice justified against alternatives
 
 **📊 Visualization Types Used:**
-- Choropleth maps (circuit countries), line charts (points over seasons), bar/lollipop charts (driver comparisons), scatter plots (grid vs. finish), box plots (lap consistency), treemaps (constructor share), KPI cards
+Choropleth maps (circuit countries), line charts (points over seasons), bar/lollipop charts (driver comparisons), scatter plots (grid vs. finish), box plots (lap consistency), treemaps (constructor share), KPI cards
 
 ---
 
@@ -148,7 +147,7 @@ The notebook walks through every cleaning decision with inline commentary. Clean
 
 **Open the Power BI Dashboard**
 
-Open `dashboards/PowerBI_DV_Project.pbix` in **Power BI Desktop**. The file uses local relative paths — update the data source path to your `data/cleaned/` directory if needed via *Transform Data → Data Source Settings*.
+Open `dashboards/PowerBI_DV_Project.pbix` in **Power BI Desktop**. If prompted, update the data source path to your local `data/cleaned/` directory via *Transform Data → Data Source Settings*.
 
 > ⚠️ Raw CSVs from Kaggle are excluded from this repo due to file size. Download from [here](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020) and place in `data/raw/`.
 
@@ -169,8 +168,8 @@ The Power BI report spans three pages:
 ## 👥 Team
 
 - **Mohid Arshad** — [GitHub](https://github.com/akamohid) | [LinkedIn](https://www.linkedin.com/in/akamohid/)
-- **Tahir Mehmood** — [LinkedIn](https://www.linkedin.com/in/tahir-mehmood-622a412a0/)
 - **Mohammad Hasnain** — [LinkedIn](https://www.linkedin.com/in/mohammad-hasnain-3670452a7/)
+- **Tahir Mehmood** — [LinkedIn](https://www.linkedin.com/in/tahir-mehmood-622a412a0/)
 
 ---
 
